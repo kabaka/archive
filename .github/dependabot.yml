@@ -1,13 +1,39 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
-
+# Dependabot: security updates only.
+#
+# This repository is not under active development, so version updates are
+# switched off (open-pull-requests-limit: 0) and only security fixes arrive,
+# grouped per ecosystem. Raise the limit if work on it resumes.
+#
+# Options: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "daily"
-    assignees:
-      - "kabaka"
+      interval: weekly
+      day: monday
+      time: "13:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: chore(deps)
+      prefix-development: chore(deps-dev)
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "13:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: ci
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
