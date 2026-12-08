@@ -22,7 +22,8 @@ const baseTagFilterStyles = {
   padding: '14px',
 };
 
-export const AppContainer: React.FunctionComponent = () => {
+// React 18 types no longer add `children` implicitly; pages/home.tsx passes it.
+export const AppContainer: React.FunctionComponent<React.PropsWithChildren> = () => {
   const theme = useTheme();
   const [ tagFilterStyles, setTagFilterStyles ] = useState(
     mergeStyles(baseTagFilterStyles),
