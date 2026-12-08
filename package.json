@@ -6,5 +6,20 @@
   "workspaces": [
     "packages/*",
     "packages/*/src"
-  ]
+  ],
+  "scripts": {
+    "postinstall": "patch-package"
+  },
+  "resolutions": {
+    "@svgr/webpack": "^8.1.0",
+    "@tootallnate/once": "^2.0.1",
+    "resolve-url-loader": "^5.0.0",
+    "serialize-javascript": "^7.1.5",
+    "uuid": "^11.1.1",
+    "webpack-dev-server": "^5.2.7",
+    "websocket-driver": "^0.8.3"
+  },
+  "devDependencies": {
+    "patch-package": "^8.0.0"
+  }
 }

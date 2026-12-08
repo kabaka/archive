@@ -1,10 +1,11 @@
+import './polyfills';
 import {
   initializeIcons,
   mergeStyles,
 } from '@fluentui/react';
 import { Buffer } from 'buffer';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 // eslint-disable-next-line sort-imports
 import { App } from './App';
 import reportWebVitals from './reportWebVitals';
@@ -25,6 +26,6 @@ mergeStyles({
   },
 });
 
-ReactDOM.render(<App />, document.getElementById('root'));
+createRoot(document.getElementById('root')).render(<App />);
 
 reportWebVitals();
